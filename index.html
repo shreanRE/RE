@@ -382,6 +382,11 @@ footer kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border
 .post:hover .more { color: var(--hot); }
 .blog-note { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 0; }
 .post-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.7; color: #c9c5d8; max-height: 70vh; overflow-y: auto; padding-right: 4px; }
+.lab-card { padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+.lab-tag { font-family: var(--display); font-size: 11px; color: var(--hot); letter-spacing: .08em; }
+.lab-card h3 { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.2; margin: 0; }
+.lab-card p { margin: 0; color: var(--muted); }
+.lab-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 #blogDlg { max-width: min(1000px, calc(100% - 32px)); }
 #blogDlg .screen-in { max-height: 88vh; }
 .cert { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; color: var(--cyan); }
@@ -491,6 +496,7 @@ footer kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border
         <a href="#bonus">Crackme</a>
         <a href="#shell">Shell</a>
         <a href="#blog">Blog</a>
+        <a href="#lab">Lab</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="hudctl">
@@ -668,6 +674,25 @@ footer kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border
         <form class="term-in" id="tForm" autocomplete="off"><span aria-hidden="true">$</span><label for="tIn" class="sr">Command</label><input id="tIn" spellcheck="false" autocapitalize="off" placeholder="type help"></form>
         <div class="qcmds" id="qcmds"></div>
       </div>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="wrap">
+      <p class="eyebrow">SIDE QUEST · DETECTION LAB</p>
+      <h2 class="sc-h">Simulate it, trace it, detect it</h2>
+      <p class="sub">A home lab where I run an ATT&amp;CK technique, trace its telemetry in Elastic and build a detection for it.</p>
+      <article class="tile lab-card tilt">
+        <span class="lab-tag">T1547.001 · REGISTRY RUN KEYS</span>
+        <h3>Detecting Run Key persistence</h3>
+        <p>I simulated Run Key persistence with Atomic Red Team, traced every event it produced, and tuned a Sigma rule until it stopped matching noise.</p>
+        <div class="chips"><span>Sysmon</span><span>Winlogbeat</span><span>Elastic</span><span>Sigma</span><span>Atomic Red Team</span></div>
+        <div class="lab-links">
+          <a class="key" href="https://github.com/shinchantwain54/detection-engineering-lab/blob/main/writeups/T1547.001-run-key-persistence/README.md" target="_blank" rel="noopener">READ WRITEUP</a>
+          <a class="key ghost" href="https://github.com/shinchantwain54/detection-engineering-lab/blob/main/rules/sigma/runkey_persistence.yml" target="_blank" rel="noopener">SIGMA RULE</a>
+          <a class="key ghost" href="https://github.com/shinchantwain54/detection-engineering-lab" target="_blank" rel="noopener">REPO</a>
+        </div>
+      </article>
     </div>
   </section>
 
